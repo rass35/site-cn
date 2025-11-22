@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARKETPLACE DE CANAIS YOUTUBE</title>
+<style>
+/* Estilos com esquema de cores Preto/Azul */
+:root {
+    --bg: #000;
+    --primary: #007BFF;
+    --secondary: #FFF;
+    --muted: #AAA;
+    --card: #111216;
+    --highlight: #00BFFF;
+    --input-bg: #0A0A0A;
+    --border-color: #1F1F1F;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background: var(--bg); color: var(--secondary); }
+/* Layout */
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+header { text-align: center; padding: 36px 20px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; }
+header h1 { color: var(--primary); font-size: 2.4rem; margin-bottom: 8px; cursor: pointer; font-weight: bold; }
+header h1::before { content: '💰 '; }
+header p { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 20px; }
+/* Cards */
+.card {
+    background: var(--card); padding: 16px; border-radius: 14px;
+    border: 1px solid var(--border-color); display: flex; flex-direction: column;
+    transition: .2s;
+}
+.card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 8px 25px rgba(0, 123, 255, 0.25); }
+.card h2 { color: var(--secondary); margin-bottom: 8px; font-size: 1.4rem; }
+.card-details { margin-top: 4px; font-size: 0.95em; color: var(--secondary); flex-grow: 1; }
+.card-details strong { color: var(--primary); }
+/* Imagem */
+.product-image {
+    width: 100%; height: 200px; overflow: hidden;
+    border-radius: 10px; margin: 0 auto 12px auto; background-color: #222;
+    display: flex; justify-content: center; align-items: center;
+}
+.product-image img {
+    width: 100%; height: 100%; object-fit: contain;
+    border-radius: 10px; transition: transform 0.3s ease; background:#000;
+}
+.card:hover .product-image img { transform: scale(1.1); }
+/* Preço */
+.price-tag {
+    color: var(--highlight); font-size: 1.6rem; font-weight: bold;
+    text-align: center; margin: 10px 0 5px 0; padding: 5px;
+    border-top: 1px solid var(--border-color);
+}
+/* Botões */
+.btn {
+    padding: 12px 14px; border-radius: 8px; background: var(--primary);
+    border: none; color: #fff; cursor: pointer; margin-top: 10px;
+    width: 100%; font-weight: 700; text-transform: uppercase; transition: 0.2s;
+}
+.btn:hover { background: var(--highlight); }
+.btn-small {
+    padding: 8px 12px; font-size: 0.9rem; flex: 1;
+}
+/* Inputs */
+input, select, textarea {
+    padding: 10px 12px; width: 100%; border-radius: 8px;
+    border: 1px solid var(--border-color); background: var(--input-bg);
+    color: var(--secondary); margin-bottom: 10px; font-size: 1rem;
+}
+.flex-row { display: flex; gap: 8px; }
+/* Form admin */
+.form-card {
+    background: var(--card); padding: 20px; border-radius: 14px;
+    border: 1px solid var(--border-color); margin-bottom: 20px;
+}
+.form-card h3 { color: var(--primary); margin-bottom: 15px; text-align: center; }
+/* Modal */
+.modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7);
+    display: none; align-items: center; justify-content: center; z-index: 200;
+}
+.modal {
+    background: var(--card); padding: 24px; border-radius: 12px;
+    width: min(750px, 92%); border: 1px solid var(--border-color);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+}
+.modal h3 { color: var(--primary); }
+.modal p { color: var(--muted); margin-bottom: 8px; }
+.modal strong { color: var(--secondary); }
+.modal-buttons { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.modal .fechar { background: var(--primary) !important; }
+.modal .fechar:hover { background: var(--highlight) !important; }
+/* ============================= */
+/* BOTÃO FLUTUANTE WHATSAPP      */
+/* ============================= */
+.whatsapp-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #25D366;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 999;
+    transition: transform .3s ease, background .3s ease;
+}
+.whatsapp-float img {
+    width: 36px;
+    height: 36px;
+}
+.whatsapp-float:hover {
+    background: #1ebe5d;
+    transform: scale(1.08);
+}
+
+/* Estilo para a seção de FAQ */
+.faq-section {
+    padding: 40px 0;
+    background: var(--card);
+    margin: 40px 0;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+}
+
+.faq-section h2 {
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.faq-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-left: 4px solid var(--primary);
+    background: rgba(0, 123, 255, 0.05);
+    border-radius: 8px;
+}
+
+.faq-item h3 {
+    color: var(--secondary);
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+.faq-item p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<!-- ================== VISÃO DO CLIENTE ================== -->
+<main id="generatorView">
+<header class="container">
+<h1 id="mainTitle">MARKETPLACE DE CANAIS YOUTUBE</h1>
+<p>Compre canais prontos, ative sua estratégia e comece a monetizar muito mais rápido. A rota mais curta para ganhar dinheiro no YouTube.</p>
+</header>
+<div class="container">
+<div class="grid" id="generatorGrid"></div>
+</div>
+</main>
+
+<!-- ================== SEÇÃO DE PERGUNTAS FREQUENTES ================== -->
+<section class="faq-section">
+    <div class="container">
+        <h2>❓ Perguntas Frequentes — Venda de Canais</h2>
+        <div class="faq-item">
+            <h3>✔ A transferência do canal é segura?</h3>
+            <p>Sim. Todo processo é feito seguindo as políticas do YouTube, garantindo troca de proprietário e recuperação de acesso.</p>
+        </div>
+        <div class="faq-item">
+            <h3>✔ Após comprar, o canal já vem monetizado?</h3>
+            <p>Nem sempre. Cada canal tem sua própria descrição. Se for monetizado, estará indicado no card.</p>
+        </div>
+        <div class="faq-item">
+            <h3>✔ Quanto tempo leva para receber o canal?</h3>
+            <p>Normalmente entre 5 e 30 minutos após a confirmação da compra.</p>
+        </div>
+        <div class="faq-item">
+            <h3>✔ Posso trocar o nome, nicho e aparência do canal?</h3>
+            <p>Sim, o novo dono tem controle total para renomear, trocar layout e postar novos conteúdos.</p>
+        </div>
+        <div class="faq-item">
+            <h3>✔ Existe garantia?</h3>
+            <p>Sim. Canais são entregues com total acesso e segurança. Caso algo ocorra, suporte imediato é oferecido.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================== ADMIN ================== -->
+<main id="adminView" style="display:none;">
+<header class="container">
+<h1>⚙️ Painel Admin — Canais</h1>
+<p>Adicione, edite ou exclua canais.</p>
+<button id="backToGeneratorBtn" class="btn" style="width:auto;">Voltar</button>
+</header>
+<div class="container">
+<div class="form-card">
+<h3 id="formCardTitle">Adicionar Novo Canal</h3>
+<input type="text" id="nome" placeholder="Nome do Canal *" required>
+<textarea id="descricao" rows="3" placeholder="Descrição do Canal (opcional)"></textarea>
+<input type="text" id="categoria" placeholder="Nicho/Categoria *" required>
+<input type="url" id="imagem" placeholder="URL da Imagem de Destaque">
+<input type="text" id="inscritos" placeholder="Nº de Inscritos *" required>
+<input type="text" id="renda" placeholder="Renda Média Mensal *" required>
+<input type="text" id="preco" placeholder="Preço de Venda *" required>
+<textarea id="link" rows="2" placeholder="Link do Canal (opcional)"></textarea>
+<input type="url" id="linkCompra" placeholder="Link de Compra/WhatsApp *" required>
+<div id="formButtons">
+<button class="btn" id="addProduto">Adicionar Canal</button>
+</div>
+</div>
+<h3>Canais Cadastrados</h3>
+<div class="grid" id="adminGrid"></div>
+</div>
+</main>
+
+<!-- ======================== -->
+<!-- BOTÃO FLUTUANTE WHATSAPP -->
+<!-- ======================== -->
+<a
+  href="https://api.whatsapp.com/send/?phone=5521972654357&text=Comprei+o+Canal+Youtube"
+  target="_blank"
+  class="whatsapp-float"
+>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+<!-- ================== SCRIPTS ================== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, addDoc, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyB_0pZHxFYOt46qZid5VpadQ2_Wl2TdEBk",
+  authDomain: "gerador-de-contas-c89b8.firebaseapp.com",
+  databaseURL: "https://gerador-de-contas-c89b8-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "gerador-de-contas-c89b8",
+  storageBucket: "gerador-de-contas-c89b8.appspot.com",
+  messagingSenderId: "392293211277",
+  appId: "1:392293211277:web:8b2f2a9dda2826ec1e16c4",
+  measurementId: "G-ZXVTXLQXT8"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ADMIN_PASSWORD = "bras87";
+document.addEventListener('DOMContentLoaded', () => {
+  let produtos = [];
+  let editingId = null;
+  let isAdmin = false;
+  const generatorView = document.getElementById("generatorView");
+  const adminView = document.getElementById("adminView");
+  const mainTitle = document.getElementById("mainTitle");
+  const generatorGrid = document.getElementById("generatorGrid");
+  const adminGrid = document.getElementById("adminGrid");
+  const nomeInput = document.getElementById("nome");
+  const descricaoInput = document.getElementById("descricao");
+  const categoriaInput = document.getElementById("categoria");
+  const imagemInput = document.getElementById("imagem");
+  const inscritosInput = document.getElementById("inscritos");
+  const rendaInput = document.getElementById("renda");
+  const precoInput = document.getElementById("preco");
+  const linkCanalInput = document.getElementById("link");
+  const linkCompraInput = document.getElementById("linkCompra");
+  const addProdutoBtn = document.getElementById("addProduto");
+  /* ADMIN LOGIN */
+  let clickCount = 0;
+  let clickTimer = null;
+  mainTitle.addEventListener('click', () => {
+    clickCount++;
+    if (clickTimer) clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => { clickCount = 0; }, 800);
+    if (clickCount === 5) {
+      clickCount = 0;
+      const senha = prompt("Digite a senha do admin:");
+      if (senha === ADMIN_PASSWORD) {
+        generatorView.style.display = "none";
+        adminView.style.display = "block";
+        isAdmin = true;
+        resetForm();
+      } else alert("Senha incorreta!");
+    }
+  });
+  document.getElementById("backToGeneratorBtn").onclick = () => {
+    generatorView.style.display = "block";
+    adminView.style.display = "none";
+    isAdmin = false;
+    resetForm();
+  };
+  function resetForm() {
+    nomeInput.value = "";
+    descricaoInput.value = "";
+    categoriaInput.value = "";
+    imagemInput.value = "";
+    inscritosInput.value = "";
+    rendaInput.value = "";
+    precoInput.value = "";
+    linkCanalInput.value = "";
+    linkCompraInput.value = "";
+    editingId = null;
+    addProdutoBtn.textContent = "Adicionar Canal";
+    document.getElementById("formCardTitle").textContent = "Adicionar Novo Canal";
+  }
+  /* SALVAR */
+  async function salvarProduto(data) {
+    if (!isAdmin) return alert("Somente admin pode adicionar!");
+    try {
+      if (editingId) {
+        await updateDoc(doc(db, "produtos", editingId), data);
+      } else {
+        await addDoc(collection(db, "produtos"), data);
+      }
+      resetForm();
+    } catch (e) {
+      alert("Erro: " + e.message);
+    }
+  }
+  addProdutoBtn.onclick = () => {
+    const produtoData = {
+      nome: nomeInput.value.trim(),
+      descricao: descricaoInput.value.trim(),
+      categoria: categoriaInput.value.trim(),
+      imagem: imagemInput.value.trim(),
+      inscritos: inscritosInput.value.trim(),
+      renda: rendaInput.value.trim(),
+      preco: precoInput.value.trim(),
+      link: linkCanalInput.value.trim(),
+      linkCompra: linkCompraInput.value.trim()
+    };
+    if (!produtoData.nome || !produtoData.categoria || !produtoData.inscritos ||
+        !produtoData.renda || !produtoData.preco || !produtoData.linkCompra)
+      return alert("Preencha todos os campos obrigatórios!");
+    salvarProduto(produtoData);
+  };
+  /* FIREBASE LISTEN */
+  onSnapshot(collection(db, "produtos"), snapshot => {
+    produtos = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderGeneratorCards();
+    renderAdminGrid();
+  });
+  /* ===================== CLIENTE ===================== */
+  function renderGeneratorCards() {
+    generatorGrid.innerHTML = "";
+    produtos.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        ${p.imagem ? `<div class="product-image"><img src="${p.imagem}"></div>` : ""}
+        <h2>${p.nome}</h2>
+        <div class="card-details">
+          ${p.descricao ? `<p>${p.descricao}</p>` : ""}
+          <p><strong>Nicho:</strong> ${p.categoria}</p>
+          <p><strong>Inscritos:</strong> ${p.inscritos}</p>
+          <p><strong>Renda Média:</strong> ${p.renda}</p>
+        </div>
+        <div class="price-tag">${p.preco}</div>
+        <button class="btn info-btn">Ver Detalhes</button>
+      `;
+      generatorGrid.appendChild(card);
+      /* Modal */
+      card.querySelector(".info-btn").onclick = () => {
+        const bg = document.createElement("div");
+        bg.className = "modal-backdrop";
+        bg.style.display = "flex";
+        const modal = document.createElement("div");
+        modal.className = "modal";
+        modal.innerHTML = `
+          <h3>${p.nome}</h3>
+          ${p.descricao ? `<p><strong>Descrição:</strong> ${p.descricao}</p>` : ""}
+          <p><strong>Nicho:</strong> ${p.categoria}</p>
+          <p><strong>Inscritos:</strong> ${p.inscritos}</p>
+          <p><strong>Renda:</strong> ${p.renda}</p>
+          <p><strong>Preço:</strong> ${p.preco}</p>
+          ${p.link ? `<p><a href="${p.link}" target="_blank" style="color:var(--primary)">Visitar Canal</a></p>` : ""}
+          <div class="modal-buttons">
+            <button class="btn fechar">Fechar</button>
+            <a href="${p.linkCompra}" target="_blank" class="btn">Comprar</a>
+          </div>
+        `;
+        bg.appendChild(modal);
+        document.body.appendChild(bg);
+        modal.querySelector(".fechar").onclick = () => bg.remove();
+      };
+    });
+  }
+  /* ===================== ADMIN ===================== */
+  function renderAdminGrid() {
+    adminGrid.innerHTML = "";
+    produtos.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h2>${p.nome}</h2>
+        <p class="card-details"><strong>Preço:</strong> ${p.preco}</p>
+        <div class="flex-row">
+          <button class="btn btn-small edit">Editar</button>
+          <button class="btn btn-small delete" style="background:#222">Excluir</button>
+        </div>
+      `;
+      adminGrid.appendChild(card);
+      /* Editar */
+      card.querySelector(".edit").onclick = () => {
+        editingId = p.id;
+        nomeInput.value = p.nome;
+        descricaoInput.value = p.descricao || "";
+        categoriaInput.value = p.categoria;
+        imagemInput.value = p.imagem || "";
+        inscritosInput.value = p.inscritos;
+        rendaInput.value = p.renda;
+        precoInput.value = p.preco;
+        linkCanalInput.value = p.link || "";
+        linkCompraInput.value = p.linkCompra;
+        addProdutoBtn.textContent = "Salvar Alterações";
+        document.getElementById("formCardTitle").textContent = "Editar Canal";
+      };
+      /* Excluir */
+      card.querySelector(".delete").onclick = async () => {
+        if (confirm(`Excluir o canal "${p.nome}"?`)) {
+          await deleteDoc(doc(db, "produtos", p.id));
+        }
+      };
+    });
+  }
+});
+</script>
+</body>
+</html>
